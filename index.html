@@ -17,227 +17,125 @@ tailwind.config = {
         'inter': ['Inter', 'sans-serif'],
         'display': ['Playfair Display', 'serif'],
         'grotesk': ['Space Grotesk', 'sans-serif'],
-      },
-      animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'float-delay': 'float 6s ease-in-out 2s infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-        'slide-up': 'slideUp 0.6s ease-out forwards',
-        'slide-down': 'slideDown 0.4s ease-out forwards',
-        'fade-in': 'fadeIn 0.8s ease-out forwards',
-        'scale-in': 'scaleIn 0.5s ease-out forwards',
-        'pulse-ring': 'pulseRing 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite',
-        'shimmer': 'shimmer 2s linear infinite',
-        'ticker': 'ticker 30s linear infinite',
-        'bounce-in': 'bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards',
-        'rotate-slow': 'rotateSlow 20s linear infinite',
-        'count-up': 'countUp 1s ease-out forwards',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-        glow: {
-          '0%': { boxShadow: '0 0 5px rgba(6,182,212,0.3), 0 0 20px rgba(6,182,212,0.1)' },
-          '100%': { boxShadow: '0 0 20px rgba(6,182,212,0.6), 0 0 40px rgba(6,182,212,0.2)' },
-        },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(40px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        slideDown: {
-          '0%': { opacity: '0', transform: 'translateY(-20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        scaleIn: {
-          '0%': { opacity: '0', transform: 'scale(0.8)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
-        },
-        pulseRing: {
-          '0%': { transform: 'scale(0.8)', opacity: '1' },
-          '100%': { transform: 'scale(2.4)', opacity: '0' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
-        },
-        ticker: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-        bounceIn: {
-          '0%': { opacity: '0', transform: 'scale(0.3)' },
-          '50%': { transform: 'scale(1.05)' },
-          '70%': { transform: 'scale(0.9)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
-        },
-        rotateSlow: {
-          '0%': { transform: 'rotate(0deg)' },
-          '100%': { transform: 'rotate(360deg)' },
-        },
       }
     }
   }
 }
 </script>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body, nav, footer, section, div, a, span, p, h1, h2, h3, input, select, button {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
   body { font-family: 'Inter', sans-serif; background: #050505; color: #ffffff; overflow-x: hidden; }
-  
-  /* Custom Scrollbar */
+  .bg-main { background-color: #050505; }
+  .bg-card { background-color: rgba(23,23,23,0.5); }
+  .bg-card-solid { background-color: #171717; }
+  .bg-nav { background-color: rgba(5,5,5,0.8); }
+  .text-main { color: #ffffff; }
+  .text-sub { color: #a3a3a3; }
+  .text-muted { color: #737373; }
+  .border-main { border-color: #262626; }
+  .border-hover { border-color: rgba(6,182,212,0.3); }
+  .hover-bg:hover { background-color: rgba(255,255,255,0.05); }
+
+  body.light { background: #f8fafc; color: #0f172a; }
+  body.light .bg-main { background-color: #f8fafc; }
+  body.light .bg-card { background-color: rgba(255,255,255,0.8); }
+  body.light .bg-card-solid { background-color: #ffffff; }
+  body.light .bg-nav { background-color: rgba(248,250,252,0.9); }
+  body.light .text-main { color: #0f172a; }
+  body.light .text-sub { color: #475569; }
+  body.light .text-muted { color: #94a3b8; }
+  body.light .border-main { border-color: #e2e8f0; }
+  body.light .border-hover { border-color: rgba(6,182,212,0.5); }
+  body.light .hover-bg:hover { background-color: rgba(0,0,0,0.03); }
+  body.light .search-box { background-color: rgba(255,255,255,0.8); border-color: #e2e8f0; }
+  body.light input, body.light select { background-color: #f1f5f9 !important; border-color: #e2e8f0 !important; color: #0f172a !important; }
+  body.light .ticker-bg { background-color: rgba(248,250,252,0.9); border-color: #e2e8f0; }
+  body.light .footer-border { border-color: #e2e8f0; }
+  body.light .contact-gradient { background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%); }
+  body.light .search-dropdown { background-color: #ffffff; border-color: #e2e8f0; }
+  body.light .search-item:hover { background-color: #f1f5f9; }
+
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: #0a0a0a; }
   ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #404040; }
+  body.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+  body.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
 
-  /* Mask for ticker */
-  .ticker-mask {
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  }
-
-  /* Scroll reveal */
-  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
   .reveal.active { opacity: 1; transform: translateY(0); }
+  .stagger-child { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+  .stagger-child.active { opacity: 1; transform: translateY(0); }
 
-  /* Stagger children */
-  .stagger-child { opacity: 0; transform: translateY(20px); }
-  .stagger-child.active { animation: slideUp 0.6s ease-out forwards; }
+  .rate-card { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease; position: relative; overflow: hidden; }
+  .rate-card:hover { transform: translateY(-4px); border-color: rgba(6,182,212,0.3); box-shadow: 0 20px 40px -12px rgba(6,182,212,0.15); }
+  body.light .rate-card:hover { box-shadow: 0 20px 40px -12px rgba(6,182,212,0.2); }
+  .rate-card.highlighted { border-color: rgba(6,182,212,0.6) !important; box-shadow: 0 0 30px rgba(6,182,212,0.2) !important; }
 
-  /* Rate card hover */
-  .rate-card {
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    position: relative;
-    overflow: hidden;
-  }
-  .rate-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
-    transition: left 0.6s ease;
-  }
-  .rate-card:hover::before { left: 100%; }
-  .rate-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(6,182,212,0.3);
-    box-shadow: 0 20px 40px -12px rgba(6,182,212,0.15), 0 0 0 1px rgba(6,182,212,0.1);
-  }
-
-  /* Price flash */
   .price-up { animation: flashGreen 0.6s ease; }
   .price-down { animation: flashRed 0.6s ease; }
-  @keyframes flashGreen {
-    0%, 100% { color: inherit; }
-    30% { color: #34d399; text-shadow: 0 0 10px rgba(52,211,153,0.5); }
-  }
-  @keyframes flashRed {
-    0%, 100% { color: inherit; }
-    30% { color: #fb7185; text-shadow: 0 0 10px rgba(251,113,133,0.5); }
-  }
+  @keyframes flashGreen { 0%, 100% { color: inherit; } 30% { color: #34d399; } }
+  @keyframes flashRed { 0%, 100% { color: inherit; } 30% { color: #fb7185; } }
 
-  /* Gradient text */
-  .gradient-text {
-    background: linear-gradient(135deg, #ffffff 0%, #06b6d4 50%, #a855f7 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  .gradient-text { background: linear-gradient(135deg, #06b6d4 0%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  body.light .gradient-text { background: linear-gradient(135deg, #0891b2 0%, #7c3aed 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 
-  /* Orb animation */
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.15;
-    pointer-events: none;
-  }
-
-  /* Category pill */
-  .cat-pill {
-    transition: all 0.3s ease;
-  }
-  .cat-pill.active, .cat-pill:hover {
-    background: rgba(6,182,212,0.2);
-    color: #06b6d4;
-    border-color: rgba(6,182,212,0.4);
-  }
-
-  /* Toast */
-  .toast {
-    animation: slideDown 0.4s ease-out forwards;
-  }
-  .toast.hide {
-    animation: fadeOut 0.3s ease forwards;
-  }
-  @keyframes fadeOut {
-    to { opacity: 0; transform: translateY(-10px); }
-  }
-
-  /* Nav link */
+  .cat-pill.active, .cat-pill:hover { background: rgba(6,182,212,0.2); color: #06b6d4; border-color: rgba(6,182,212,0.4); }
+  .live-dot { width: 8px; height: 8px; background: #34d399; border-radius: 50%; position: relative; }
+  .live-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #34d399; animation: pulseRing 1.5s infinite; }
+  
+  @keyframes pulseRing { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .ticker-mask { mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+  .ticker-track:hover { animation-play-state: paused; }
+  
   .nav-link { position: relative; }
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -4px; left: 0;
-    width: 0; height: 1px;
-    background: #06b6d4;
-    transition: width 0.3s ease;
-  }
+  .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: #06b6d4; transition: width 0.3s ease; }
   .nav-link:hover::after { width: 100%; }
 
-  /* Live dot */
-  .live-dot {
-    width: 8px; height: 8px;
-    background: #34d399;
-    border-radius: 50%;
-    position: relative;
-  }
-  .live-dot::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: #34d399;
-    animation: pulseRing 1.5s cubic-bezier(0.215,0.61,0.355,1) infinite;
-  }
+  .contact-card { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease; }
+  .contact-card:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(6,182,212,0.2); }
 
-  /* Marquee hover pause */
-  .ticker-track:hover { animation-play-state: paused; }
+  .toast { animation: slideDown 0.4s ease-out forwards; }
+  .toast.hide { animation: fadeOut 0.3s ease forwards; }
+  @keyframes slideDown { 0% { opacity: 0; transform: translateY(-20px); } 100% { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeOut { to { opacity: 0; transform: translateY(-10px); } }
+  
+  .search-box:focus-within { border-color: rgba(6,182,212,0.5) !important; box-shadow: 0 0 0 3px rgba(6,182,212,0.1); }
+  
+  /* Search Dropdown */
+  .search-dropdown { 
+    position: absolute; top: 100%; left: 0; right: 0; margin-top: 8px;
+    background-color: #171717; border: 1px solid #262626; border-radius: 16px;
+    max-height: 360px; overflow-y: auto; z-index: 60;
+    opacity: 0; transform: translateY(-8px); pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+  }
+  .search-dropdown.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .search-item { 
+    display: flex; align-items: center; gap: 12px; padding: 10px 16px; 
+    cursor: pointer; transition: background-color 0.15s ease; 
+  }
+  .search-item:hover { background-color: rgba(255,255,255,0.05); }
+  .search-item:first-child { border-radius: 16px 16px 0 0; }
+  .search-item:last-child { border-radius: 0 0 16px 16px; }
+  .search-item mark { background: rgba(6,182,212,0.3); color: #06b6d4; border-radius: 2px; padding: 0 2px; }
+  body.light .search-item:hover { background-color: #f1f5f9; }
+  body.light .search-item mark { background: rgba(6,182,212,0.2); color: #0891b2; }
 
-  /* Search */
-  .search-box:focus-within { border-color: rgba(6,182,212,0.5); box-shadow: 0 0 0 3px rgba(6,182,212,0.1); }
-
-  /* Contact card */
-  .contact-card {
-    transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  /* Popular tags */
+  .popular-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 20px; font-size: 11px;
+    border: 1px solid #262626; color: #a3a3a3; cursor: pointer;
+    transition: all 0.2s ease; white-space: nowrap;
   }
-  .contact-card:hover {
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 25px 50px -12px rgba(6,182,212,0.2);
-  }
-
-  /* Theme toggle */
-  .theme-toggle {
-    transition: all 0.3s ease;
-  }
-  .theme-toggle:hover {
-    background: rgba(6,182,212,0.1);
-  }
-
-  /* Skeleton loading */
-  .skeleton {
-    background: linear-gradient(90deg, #171717 25%, #262626 50%, #171717 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
-    border-radius: 4px;
-  }
+  .popular-tag:hover { border-color: rgba(6,182,212,0.4); color: #06b6d4; background: rgba(6,182,212,0.1); }
+  body.light .popular-tag { border-color: #e2e8f0; color: #475569; }
+  body.light .popular-tag:hover { border-color: rgba(6,182,212,0.4); color: #0891b2; background: rgba(6,182,212,0.1); }
 </style>
 </head>
 <body class="font-inter">
@@ -246,773 +144,261 @@ tailwind.config = {
 <div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-2"></div>
 
 <!-- Navigation -->
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="background: rgba(5,5,5,0.8); backdrop-filter: blur(12px);">
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-nav backdrop-blur-lg border-b border-transparent">
   <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
     <a href="#" class="flex items-center gap-2 group">
       <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
         <iconify-icon icon="lucide:trending-up" width="16" class="text-white"></iconify-icon>
       </div>
-      <span class="font-grotesk font-bold text-lg tracking-tight">LocalRates</span>
+      <span class="font-grotesk font-bold text-lg tracking-tight text-main">LocalRates</span>
     </a>
     
     <div class="hidden md:flex items-center gap-8">
-      <a href="#rates" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Rates</a>
-      <a href="#currency" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Currency</a>
-      <a href="#commodities" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Commodities</a>
-      <a href="#crypto" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Crypto</a>
-      <a href="#contact" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Contact</a>
+      <a href="#rates" class="nav-link text-sm text-sub hover:text-main">Rates</a>
+      <a href="#currency" class="nav-link text-sm text-sub hover:text-main">Currency</a>
+      <a href="#commodities" class="nav-link text-sm text-sub hover:text-main">Commodities</a>
+      <a href="#crypto" class="nav-link text-sm text-sub hover:text-main">Crypto</a>
+      <a href="#contact" class="nav-link text-sm text-sub hover:text-main">Contact</a>
     </div>
 
     <div class="flex items-center gap-3">
-      <button onclick="toggleTheme()" class="theme-toggle w-9 h-9 rounded-full border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-cyan-400">
-        <iconify-icon id="theme-icon" icon="lucide:moon" width="16"></iconify-icon>
+      <button onclick="toggleTheme()" id="theme-btn" class="w-9 h-9 rounded-full border border-main flex items-center justify-center text-sub hover:text-cyan-400 hover:bg-neutral-800/50 transition-colors">
+        <iconify-icon id="theme-icon" icon="lucide:sun" width="16"></iconify-icon>
       </button>
       <button onclick="refreshRates()" class="hidden sm:flex items-center gap-2 px-4 py-2 bg-white text-black text-xs font-medium rounded-full hover:bg-neutral-200 transition-colors active:scale-95">
         <iconify-icon icon="lucide:refresh-cw" width="12"></iconify-icon>
         Refresh
       </button>
-      <button onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 flex items-center justify-center text-neutral-400">
+      <button onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 flex items-center justify-center text-sub">
         <iconify-icon icon="lucide:menu" width="20"></iconify-icon>
       </button>
     </div>
   </div>
   
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-t border-neutral-800/50">
+  <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-t border-main">
     <div class="flex flex-col gap-3 pt-4">
-      <a href="#rates" onclick="toggleMobileMenu()" class="text-sm text-neutral-400 hover:text-white py-2">Rates</a>
-      <a href="#currency" onclick="toggleMobileMenu()" class="text-sm text-neutral-400 hover:text-white py-2">Currency</a>
-      <a href="#commodities" onclick="toggleMobileMenu()" class="text-sm text-neutral-400 hover:text-white py-2">Commodities</a>
-      <a href="#crypto" onclick="toggleMobileMenu()" class="text-sm text-neutral-400 hover:text-white py-2">Crypto</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="text-sm text-neutral-400 hover:text-white py-2">Contact</a>
+      <a href="#rates" onclick="toggleMobileMenu()" class="text-sm text-sub hover:text-main py-2">Rates</a>
+      <a href="#currency" onclick="toggleMobileMenu()" class="text-sm text-sub hover:text-main py-2">Currency</a>
+      <a href="#commodities" onclick="toggleMobileMenu()" class="text-sm text-sub hover:text-main py-2">Commodities</a>
+      <a href="#crypto" onclick="toggleMobileMenu()" class="text-sm text-sub hover:text-main py-2">Crypto</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="text-sm text-sub hover:text-main py-2">Contact</a>
     </div>
   </div>
 </nav>
 
 <!-- Live Ticker -->
-<div class="fixed top-16 left-0 right-0 z-40 bg-neutral-950/90 backdrop-blur-sm border-b border-neutral-800/50 ticker-mask overflow-hidden">
-  <div class="ticker-track flex items-center gap-8 py-2 animate-ticker whitespace-nowrap" id="ticker-track">
-    <!-- Filled by JS -->
-  </div>
+<div class="fixed top-16 left-0 right-0 z-40 ticker-bg backdrop-blur-sm border-b border-main ticker-mask overflow-hidden">
+  <div class="ticker-track flex items-center gap-8 py-2 whitespace-nowrap" style="animation: ticker 30s linear infinite;" id="ticker-track"></div>
 </div>
 
 <!-- Hero Section -->
-<section class="relative min-h-screen flex items-center justify-center pt-32 pb-20 overflow-hidden">
-  <!-- Background Orbs -->
-  <div class="orb w-[600px] h-[600px] bg-cyan-500 -top-40 -right-40 animate-float"></div>
-  <div class="orb w-[500px] h-[500px] bg-purple-500 -bottom-40 -left-40 animate-float-delay"></div>
-  <div class="orb w-[300px] h-[300px] bg-blue-500 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-rotate-slow" style="border-radius:30% 70% 70% 30% / 30% 30% 70% 70%; filter:blur(100px);"></div>
-
-  <!-- Grid pattern -->
-  <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
-
+<section class="relative min-h-screen flex items-center justify-center pt-32 pb-20 overflow-hidden bg-main">
   <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
-    <!-- Live Badge -->
-    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-800 bg-neutral-900/50 backdrop-blur-sm mb-8 animate-bounce-in" style="animation-delay: 0.2s;">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-main bg-card backdrop-blur-sm mb-8 reveal">
       <div class="live-dot"></div>
-      <span class="text-xs font-medium text-neutral-300">Live Market Rates</span>
-      <span class="text-xs text-neutral-500" id="current-time"></span>
+      <span class="text-xs font-medium text-sub">Live Market Rates</span>
+      <span class="text-xs text-muted" id="current-time"></span>
     </div>
 
-    <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-500 tracking-tight leading-[0.9] mb-6" style="animation: slideUp 0.8s ease-out 0.3s both;">
+    <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-500 tracking-tight leading-[0.9] mb-6 text-main reveal" style="transition-delay: 0.1s;">
       Today's<br>
       <span class="gradient-text">Local Rates</span>
     </h1>
     
-    <p class="text-neutral-400 text-base md:text-lg font-light max-w-xl mx-auto mb-10 leading-relaxed" style="animation: slideUp 0.8s ease-out 0.5s both;">
+    <p class="text-sub text-base md:text-lg font-light max-w-xl mx-auto mb-10 leading-relaxed reveal" style="transition-delay: 0.2s;">
       Real-time gold, silver, currency, commodity & crypto prices updated every minute. Your trusted source for local market rates.
     </p>
 
-    <!-- Search Box -->
-    <div class="search-box max-w-md mx-auto flex items-center gap-3 px-5 py-3 rounded-2xl border border-neutral-800 bg-neutral-900/60 backdrop-blur-sm transition-all duration-300 mb-12" style="animation: slideUp 0.8s ease-out 0.7s both;">
-      <iconify-icon icon="lucide:search" width="18" class="text-neutral-500"></iconify-icon>
-      <input type="text" id="search-input" placeholder="Search rates..." class="flex-1 bg-transparent text-sm text-white placeholder-neutral-500 outline-none" oninput="filterRates(this.value)">
-      <kbd class="hidden sm:flex items-center gap-1 text-[10px] text-neutral-600 border border-neutral-800 rounded px-1.5 py-0.5">
-        <span>⌘</span>K
-      </kbd>
+    <!-- 🔍 SEARCH BOX WITH DROPDOWN -->
+    <div class="max-w-lg mx-auto mb-6 reveal relative" style="transition-delay: 0.3s;" id="search-wrapper">
+      <div class="search-box flex items-center gap-3 px-5 py-3.5 rounded-2xl border border-main bg-card backdrop-blur-sm">
+        <iconify-icon icon="lucide:search" width="18" class="text-muted flex-shrink-0"></iconify-icon>
+        <input type="text" id="search-input" placeholder="Search gold, dollar, sugar, BTC..." class="flex-1 bg-transparent text-sm text-main placeholder-muted outline-none" oninput="handleSearch(this.value)" onfocus="handleSearch(this.value)">
+        <button id="search-clear" class="hidden text-muted hover:text-white transition-colors flex-shrink-0" onclick="clearSearch()">
+          <iconify-icon icon="lucide:x" width="16"></iconify-icon>
+        </button>
+        <kbd class="hidden sm:flex items-center gap-1 text-[10px] text-muted border border-main rounded px-1.5 py-0.5 flex-shrink-0">⌘K</kbd>
+      </div>
+      
+      <!-- Search Dropdown -->
+      <div class="search-dropdown" id="search-dropdown"></div>
+    </div>
+
+    <!-- 🔥 POPULAR SEARCH TAGS -->
+    <div class="flex flex-wrap items-center justify-center gap-2 max-w-lg mx-auto mb-12 reveal" style="transition-delay: 0.35s;">
+      <span class="text-[10px] text-muted uppercase tracking-wider mr-1">Popular:</span>
+      <span class="popular-tag" onclick="quickSearch('gold')">🥇 Gold</span>
+      <span class="popular-tag" onclick="quickSearch('dollar')">💵 Dollar</span>
+      <span class="popular-tag" onclick="quickSearch('silver')">🪙 Silver</span>
+      <span class="popular-tag" onclick="quickSearch('sugar')">🧂 Sugar</span>
+      <span class="popular-tag" onclick="quickSearch('bitcoin')">₿ Bitcoin</span>
+      <span class="popular-tag" onclick="quickSearch('chicken')">🍗 Chicken</span>
+      <span class="popular-tag" onclick="quickSearch('euro')">🇪🇺 Euro</span>
     </div>
 
     <!-- Quick Stats -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto" style="animation: slideUp 0.8s ease-out 0.9s both;">
-      <div class="px-4 py-3 rounded-xl border border-neutral-800 bg-neutral-900/40">
-        <div class="text-xs text-neutral-500 mb-1">Gold 24K</div>
-        <div class="font-grotesk font-bold text-lg text-white" id="stat-gold">₨ 275,500</div>
-        <div class="text-xs text-emerald-400 flex items-center gap-1 mt-1">
-          <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+0.8%
-        </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto reveal" style="transition-delay: 0.4s;">
+      <div class="px-4 py-3 rounded-xl border border-main bg-card">
+        <div class="text-xs text-muted mb-1">Gold 24K</div>
+        <div class="font-grotesk font-bold text-lg text-main">₨ 275,500</div>
+        <div class="text-xs text-emerald-400 flex items-center gap-1 mt-1"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+0.8%</div>
       </div>
-      <div class="px-4 py-3 rounded-xl border border-neutral-800 bg-neutral-900/40">
-        <div class="text-xs text-neutral-500 mb-1">USD/PKR</div>
-        <div class="font-grotesk font-bold text-lg text-white" id="stat-usd">278.50</div>
-        <div class="text-xs text-rose-400 flex items-center gap-1 mt-1">
-          <iconify-icon icon="lucide:trending-down" width="10"></iconify-icon>-0.2%
-        </div>
+      <div class="px-4 py-3 rounded-xl border border-main bg-card">
+        <div class="text-xs text-muted mb-1">USD/PKR</div>
+        <div class="font-grotesk font-bold text-lg text-main">278.50</div>
+        <div class="text-xs text-rose-400 flex items-center gap-1 mt-1"><iconify-icon icon="lucide:trending-down" width="10"></iconify-icon>-0.2%</div>
       </div>
-      <div class="px-4 py-3 rounded-xl border border-neutral-800 bg-neutral-900/40">
-        <div class="text-xs text-neutral-500 mb-1">Silver</div>
-        <div class="font-grotesk font-bold text-lg text-white" id="stat-silver">₨ 3,250</div>
-        <div class="text-xs text-emerald-400 flex items-center gap-1 mt-1">
-          <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+1.2%
-        </div>
+      <div class="px-4 py-3 rounded-xl border border-main bg-card">
+        <div class="text-xs text-muted mb-1">Silver</div>
+        <div class="font-grotesk font-bold text-lg text-main">₨ 3,250</div>
+        <div class="text-xs text-emerald-400 flex items-center gap-1 mt-1"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+1.2%</div>
       </div>
-      <div class="px-4 py-3 rounded-xl border border-neutral-800 bg-neutral-900/40">
-        <div class="text-xs text-neutral-500 mb-1">Bitcoin</div>
-        <div class="font-grotesk font-bold text-lg text-white" id="stat-btc">$104,200</div>
-        <div class="text-xs text-emerald-400 flex items-center gap-1 mt-1">
-          <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+2.5%
-        </div>
-      </div>
-    </div>
-
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-neutral-600" style="animation: fadeIn 1s ease 1.5s both;">
-      <span class="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
-      <div class="w-5 h-8 rounded-full border border-neutral-700 flex items-start justify-center p-1">
-        <div class="w-1 h-2 bg-neutral-500 rounded-full animate-bounce"></div>
+      <div class="px-4 py-3 rounded-xl border border-main bg-card">
+        <div class="text-xs text-muted mb-1">Bitcoin</div>
+        <div class="font-grotesk font-bold text-lg text-main">$104,200</div>
+        <div class="text-xs text-emerald-400 flex items-center gap-1 mt-1"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+2.5%</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Gold & Silver Rates -->
-<section id="rates" class="relative py-24 md:py-32">
+<section id="rates" class="relative py-24 md:py-32 bg-main">
   <div class="max-w-7xl mx-auto px-6">
     <div class="reveal mb-16">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 flex items-center justify-center">
-          <iconify-icon icon="lucide:gem" width="20" class="text-yellow-400"></iconify-icon>
-        </div>
-        <span class="text-xs font-semibold uppercase tracking-[0.15em] text-yellow-400">Precious Metals</span>
-      </div>
-      <h2 class="font-display text-3xl md:text-5xl font-500 tracking-tight">Gold & Silver Rates</h2>
+      <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center"><iconify-icon icon="lucide:gem" width="20" class="text-yellow-400"></iconify-icon></div><span class="text-xs font-semibold uppercase tracking-[0.15em] text-yellow-400">Precious Metals</span></div>
+      <h2 class="font-display text-3xl md:text-5xl font-500 tracking-tight text-main">Gold & Silver Rates</h2>
     </div>
-
-    <!-- Category Filter -->
     <div class="reveal flex flex-wrap gap-2 mb-8">
-      <button class="cat-pill active px-4 py-2 rounded-full border border-neutral-800 text-xs font-medium text-neutral-300" onclick="filterCategory(this, 'all')">All</button>
-      <button class="cat-pill px-4 py-2 rounded-full border border-neutral-800 text-xs font-medium text-neutral-400" onclick="filterCategory(this, 'gold')">Gold</button>
-      <button class="cat-pill px-4 py-2 rounded-full border border-neutral-800 text-xs font-medium text-neutral-400" onclick="filterCategory(this, 'silver')">Silver</button>
+      <button class="cat-pill active px-4 py-2 rounded-full border border-main text-xs font-medium text-sub" onclick="filterCategory(this, 'all')">All</button>
+      <button class="cat-pill px-4 py-2 rounded-full border border-main text-xs font-medium text-muted" onclick="filterCategory(this, 'gold')">Gold</button>
+      <button class="cat-pill px-4 py-2 rounded-full border border-main text-xs font-medium text-muted" onclick="filterCategory(this, 'silver')">Silver</button>
     </div>
-
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="metals-grid">
-      <!-- Gold Cards -->
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-category="gold" data-name="gold 24k per tola">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center">
-              <iconify-icon icon="lucide:circle-dot" width="18" class="text-yellow-400"></iconify-icon>
-            </div>
-            <div>
-              <div class="font-medium text-sm">Gold 24K</div>
-              <div class="text-xs text-neutral-500">Per Tola</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+0.8%
-          </span>
-        </div>
-        <div class="font-grotesk text-3xl font-bold mb-1" data-price="275500">₨ 275,500</div>
-        <div class="text-xs text-neutral-500">Prev: ₨ 273,300</div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-category="gold" data-id="gold-24k-tola" data-search="gold 24k per tola sona سونا 24 carat">
+        <div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center"><iconify-icon icon="lucide:circle-dot" width="18" class="text-yellow-400"></iconify-icon></div><div><div class="font-medium text-sm text-main">Gold 24K</div><div class="text-xs text-muted">Per Tola</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+0.8%</span></div>
+        <div class="font-grotesk text-3xl font-bold mb-1 text-main" data-price="275500">₨ 275,500</div><div class="text-xs text-muted">Prev: ₨ 273,300</div>
       </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-category="gold" data-name="gold 22k per tola">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center">
-              <iconify-icon icon="lucide:circle-dot" width="18" class="text-yellow-400"></iconify-icon>
-            </div>
-            <div>
-              <div class="font-medium text-sm">Gold 22K</div>
-              <div class="text-xs text-neutral-500">Per Tola</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+0.7%
-          </span>
-        </div>
-        <div class="font-grotesk text-3xl font-bold mb-1" data-price="252563">₨ 252,563</div>
-        <div class="text-xs text-neutral-500">Prev: ₨ 250,800</div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-category="gold" data-id="gold-22k-tola" data-search="gold 22k per tola sona سونا 22 carat">
+        <div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center"><iconify-icon icon="lucide:circle-dot" width="18" class="text-yellow-400"></iconify-icon></div><div><div class="font-medium text-sm text-main">Gold 22K</div><div class="text-xs text-muted">Per Tola</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+0.7%</span></div>
+        <div class="font-grotesk text-3xl font-bold mb-1 text-main" data-price="252563">₨ 252,563</div><div class="text-xs text-muted">Prev: ₨ 250,800</div>
       </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-category="gold" data-name="gold 24k per 10 gram">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center">
-              <iconify-icon icon="lucide:circle-dot" width="18" class="text-yellow-400"></iconify-icon>
-            </div>
-            <div>
-              <div class="font-medium text-sm">Gold 24K</div>
-              <div class="text-xs text-neutral-500">Per 10 Gram</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+0.8%
-          </span>
-        </div>
-        <div class="font-grotesk text-3xl font-bold mb-1" data-price="236174">₨ 236,174</div>
-        <div class="text-xs text-neutral-500">Prev: ₨ 234,300</div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-category="gold" data-id="gold-24k-10g" data-search="gold 24k per 10 gram sona سونا gram">
+        <div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center"><iconify-icon icon="lucide:circle-dot" width="18" class="text-yellow-400"></iconify-icon></div><div><div class="font-medium text-sm text-main">Gold 24K</div><div class="text-xs text-muted">Per 10 Gram</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+0.8%</span></div>
+        <div class="font-grotesk text-3xl font-bold mb-1 text-main" data-price="236174">₨ 236,174</div><div class="text-xs text-muted">Prev: ₨ 234,300</div>
       </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-category="gold" data-name="gold 21k per tola">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center">
-              <iconify-icon icon="lucide:circle-dot" width="18" class="text-yellow-400"></iconify-icon>
-            </div>
-            <div>
-              <div class="font-medium text-sm">Gold 21K</div>
-              <div class="text-xs text-neutral-500">Per Tola</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-rose-400 bg-rose-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-down" width="10"></iconify-icon>-0.1%
-          </span>
-        </div>
-        <div class="font-grotesk text-3xl font-bold mb-1" data-price="241063">₨ 241,063</div>
-        <div class="text-xs text-neutral-500">Prev: ₨ 241,300</div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-category="gold" data-id="gold-21k-tola" data-search="gold 21k per tola sona سونا 21 carat">
+        <div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center"><iconify-icon icon="lucide:circle-dot" width="18" class="text-yellow-400"></iconify-icon></div><div><div class="font-medium text-sm text-main">Gold 21K</div><div class="text-xs text-muted">Per Tola</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-rose-400 bg-rose-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-down" width="10"></iconify-icon>-0.1%</span></div>
+        <div class="font-grotesk text-3xl font-bold mb-1 text-main" data-price="241063">₨ 241,063</div><div class="text-xs text-muted">Prev: ₨ 241,300</div>
       </div>
-
-      <!-- Silver Cards -->
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-category="silver" data-name="silver per tola">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-neutral-400/10 flex items-center justify-center">
-              <iconify-icon icon="lucide:hexagon" width="18" class="text-neutral-300"></iconify-icon>
-            </div>
-            <div>
-              <div class="font-medium text-sm">Silver</div>
-              <div class="text-xs text-neutral-500">Per Tola</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+1.2%
-          </span>
-        </div>
-        <div class="font-grotesk text-3xl font-bold mb-1" data-price="3250">₨ 3,250</div>
-        <div class="text-xs text-neutral-500">Prev: ₨ 3,211</div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-category="silver" data-id="silver-tola" data-search="silver per tola chandi چاندی">
+        <div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-neutral-400/10 flex items-center justify-center"><iconify-icon icon="lucide:hexagon" width="18" class="text-neutral-300"></iconify-icon></div><div><div class="font-medium text-sm text-main">Silver</div><div class="text-xs text-muted">Per Tola</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+1.2%</span></div>
+        <div class="font-grotesk text-3xl font-bold mb-1 text-main" data-price="3250">₨ 3,250</div><div class="text-xs text-muted">Prev: ₨ 3,211</div>
       </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-category="silver" data-name="silver per kilogram">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-neutral-400/10 flex items-center justify-center">
-              <iconify-icon icon="lucide:hexagon" width="18" class="text-neutral-300"></iconify-icon>
-            </div>
-            <div>
-              <div class="font-medium text-sm">Silver</div>
-              <div class="text-xs text-neutral-500">Per KG</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+1.2%
-          </span>
-        </div>
-        <div class="font-grotesk text-3xl font-bold mb-1" data-price="278570">₨ 278,570</div>
-        <div class="text-xs text-neutral-500">Prev: ₨ 275,200</div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-category="silver" data-id="silver-kg" data-search="silver per kilogram kg chandi چاندی">
+        <div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-neutral-400/10 flex items-center justify-center"><iconify-icon icon="lucide:hexagon" width="18" class="text-neutral-300"></iconify-icon></div><div><div class="font-medium text-sm text-main">Silver</div><div class="text-xs text-muted">Per KG</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+1.2%</span></div>
+        <div class="font-grotesk text-3xl font-bold mb-1 text-main" data-price="278570">₨ 278,570</div><div class="text-xs text-muted">Prev: ₨ 275,200</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Currency Exchange Rates -->
-<section id="currency" class="relative py-24 md:py-32 border-t border-neutral-800/50">
+<!-- Currency Exchange -->
+<section id="currency" class="relative py-24 md:py-32 border-t border-main bg-main">
   <div class="max-w-7xl mx-auto px-6">
-    <div class="reveal mb-16">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 flex items-center justify-center">
-          <iconify-icon icon="lucide:banknote" width="20" class="text-cyan-400"></iconify-icon>
-        </div>
-        <span class="text-xs font-semibold uppercase tracking-[0.15em] text-cyan-400">Forex</span>
-      </div>
-      <h2 class="font-display text-3xl md:text-5xl font-500 tracking-tight">Currency Exchange</h2>
-    </div>
-
-    <!-- Currency Converter -->
-    <div class="reveal mb-12 p-6 md:p-8 rounded-2xl border border-neutral-800 bg-neutral-900/30 max-w-2xl">
-      <div class="flex items-center gap-2 mb-6">
-        <iconify-icon icon="lucide:repeat" width="16" class="text-cyan-400"></iconify-icon>
-        <span class="text-sm font-medium">Quick Converter</span>
-      </div>
+    <div class="reveal mb-16"><div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center"><iconify-icon icon="lucide:banknote" width="20" class="text-cyan-400"></iconify-icon></div><span class="text-xs font-semibold uppercase tracking-[0.15em] text-cyan-400">Forex</span></div><h2 class="font-display text-3xl md:text-5xl font-500 tracking-tight text-main">Currency Exchange</h2></div>
+    <div class="reveal mb-12 p-6 md:p-8 rounded-2xl border border-main bg-card max-w-2xl">
+      <div class="flex items-center gap-2 mb-6"><iconify-icon icon="lucide:repeat" width="16" class="text-cyan-400"></iconify-icon><span class="text-sm font-medium text-main">Quick Converter</span></div>
       <div class="flex flex-col md:flex-row items-center gap-4">
-        <div class="flex-1 w-full">
-          <label class="text-xs text-neutral-500 mb-2 block">Amount</label>
-          <input type="number" id="convert-amount" value="1" class="w-full px-4 py-3 rounded-xl bg-neutral-800/50 border border-neutral-700 text-white text-lg font-grotesk outline-none focus:border-cyan-500/50 transition-colors" oninput="convertCurrency()">
-        </div>
-        <div class="flex flex-col gap-2">
-          <div class="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center cursor-pointer hover:bg-cyan-500/20 transition-colors" onclick="swapCurrencies()">
-            <iconify-icon icon="lucide:arrow-left-right" width="16" class="text-cyan-400"></iconify-icon>
-          </div>
-        </div>
-        <div class="flex-1 w-full">
-          <label class="text-xs text-neutral-500 mb-2 block">From</label>
-          <select id="convert-from" class="w-full px-4 py-3 rounded-xl bg-neutral-800/50 border border-neutral-700 text-white outline-none focus:border-cyan-500/50 transition-colors" onchange="convertCurrency()">
-            <option value="USD">🇺🇸 USD</option>
-            <option value="EUR">🇪🇺 EUR</option>
-            <option value="GBP">🇬🇧 GBP</option>
-            <option value="SAR">🇸🇦 SAR</option>
-            <option value="AED">🇦🇪 AED</option>
-            <option value="INR">🇮🇳 INR</option>
-          </select>
-        </div>
-        <div class="flex-1 w-full">
-          <label class="text-xs text-neutral-500 mb-2 block">To</label>
-          <select id="convert-to" class="w-full px-4 py-3 rounded-xl bg-neutral-800/50 border border-neutral-700 text-white outline-none focus:border-cyan-500/50 transition-colors" onchange="convertCurrency()">
-            <option value="PKR">🇵🇰 PKR</option>
-            <option value="USD">🇺🇸 USD</option>
-            <option value="EUR">🇪🇺 EUR</option>
-            <option value="GBP">🇬🇧 GBP</option>
-          </select>
-        </div>
+        <div class="flex-1 w-full"><label class="text-xs text-muted mb-2 block">Amount</label><input type="number" id="convert-amount" value="1" class="w-full px-4 py-3 rounded-xl border border-main text-main text-lg font-grotesk outline-none focus:border-cyan-500/50" oninput="convertCurrency()"></div>
+        <div class="flex flex-col gap-2 mt-4 md:mt-5"><div class="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center cursor-pointer hover:bg-cyan-500/20" onclick="swapCurrencies()"><iconify-icon icon="lucide:arrow-left-right" width="16" class="text-cyan-400"></iconify-icon></div></div>
+        <div class="flex-1 w-full"><label class="text-xs text-muted mb-2 block">From</label><select id="convert-from" class="w-full px-4 py-3 rounded-xl border border-main text-main outline-none" onchange="convertCurrency()"><option value="USD">🇺🇸 USD</option><option value="EUR">🇪🇺 EUR</option><option value="GBP">🇬🇧 GBP</option><option value="SAR">🇸🇦 SAR</option><option value="AED">🇦🇪 AED</option><option value="INR">🇮🇳 INR</option></select></div>
+        <div class="flex-1 w-full"><label class="text-xs text-muted mb-2 block">To</label><select id="convert-to" class="w-full px-4 py-3 rounded-xl border border-main text-main outline-none" onchange="convertCurrency()"><option value="PKR">🇵🇰 PKR</option><option value="USD">🇺🇸 USD</option><option value="EUR">🇪🇺 EUR</option><option value="GBP">🇬🇧 GBP</option></select></div>
       </div>
-      <div class="mt-6 p-4 rounded-xl bg-neutral-800/30 border border-neutral-700/50">
-        <div class="text-xs text-neutral-500 mb-1">Converted Amount</div>
-        <div class="font-grotesk text-2xl font-bold text-cyan-400" id="convert-result">₨ 278.50</div>
-      </div>
+      <div class="mt-6 p-4 rounded-xl bg-card border border-main"><div class="text-xs text-muted mb-1">Converted Amount</div><div class="font-grotesk text-2xl font-bold text-cyan-400" id="convert-result">₨ 278.50</div></div>
     </div>
-
-    <!-- Currency Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="currency-grid">
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5 flex items-center justify-between" data-name="usd dollar">
-        <div class="flex items-center gap-3">
-          <div class="text-2xl">🇺🇸</div>
-          <div>
-            <div class="font-medium text-sm">USD / PKR</div>
-            <div class="text-xs text-neutral-500">US Dollar</div>
-          </div>
-        </div>
-        <div class="text-right">
-          <div class="font-grotesk font-bold text-lg" data-price="278.50">278.50</div>
-          <span class="text-xs text-rose-400">▼ -0.2%</span>
-        </div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5 flex items-center justify-between" data-name="euro eur">
-        <div class="flex items-center gap-3">
-          <div class="text-2xl">🇪🇺</div>
-          <div>
-            <div class="font-medium text-sm">EUR / PKR</div>
-            <div class="text-xs text-neutral-500">Euro</div>
-          </div>
-        </div>
-        <div class="text-right">
-          <div class="font-grotesk font-bold text-lg" data-price="302.80">302.80</div>
-          <span class="text-xs text-emerald-400">▲ +0.3%</span>
-        </div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5 flex items-center justify-between" data-name="british pound gbp">
-        <div class="flex items-center gap-3">
-          <div class="text-2xl">🇬🇧</div>
-          <div>
-            <div class="font-medium text-sm">GBP / PKR</div>
-            <div class="text-xs text-neutral-500">British Pound</div>
-          </div>
-        </div>
-        <div class="text-right">
-          <div class="font-grotesk font-bold text-lg" data-price="352.15">352.15</div>
-          <span class="text-xs text-emerald-400">▲ +0.5%</span>
-        </div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5 flex items-center justify-between" data-name="saudi riyal sar">
-        <div class="flex items-center gap-3">
-          <div class="text-2xl">🇸🇦</div>
-          <div>
-            <div class="font-medium text-sm">SAR / PKR</div>
-            <div class="text-xs text-neutral-500">Saudi Riyal</div>
-          </div>
-        </div>
-        <div class="text-right">
-          <div class="font-grotesk font-bold text-lg" data-price="74.25">74.25</div>
-          <span class="text-xs text-rose-400">▼ -0.1%</span>
-        </div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5 flex items-center justify-between" data-name="uae dirham aed">
-        <div class="flex items-center gap-3">
-          <div class="text-2xl">🇦🇪</div>
-          <div>
-            <div class="font-medium text-sm">AED / PKR</div>
-            <div class="text-xs text-neutral-500">UAE Dirham</div>
-          </div>
-        </div>
-        <div class="text-right">
-          <div class="font-grotesk font-bold text-lg" data-price="75.82">75.82</div>
-          <span class="text-xs text-emerald-400">▲ +0.1%</span>
-        </div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5 flex items-center justify-between" data-name="indian rupee inr">
-        <div class="flex items-center gap-3">
-          <div class="text-2xl">🇮🇳</div>
-          <div>
-            <div class="font-medium text-sm">INR / PKR</div>
-            <div class="text-xs text-neutral-500">Indian Rupee</div>
-          </div>
-        </div>
-        <div class="text-right">
-          <div class="font-grotesk font-bold text-lg" data-price="3.32">3.32</div>
-          <span class="text-xs text-neutral-500">— 0.0%</span>
-        </div>
-      </div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5 flex items-center justify-between" data-id="usd" data-search="usd dollar american ڈالر"><div class="flex items-center gap-3"><div class="text-2xl">🇺🇸</div><div><div class="font-medium text-sm text-main">USD / PKR</div><div class="text-xs text-muted">US Dollar</div></div></div><div class="text-right"><div class="font-grotesk font-bold text-lg text-main" data-price="278.50">278.50</div><span class="text-xs text-rose-400">▼ -0.2%</span></div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5 flex items-center justify-between" data-id="eur" data-search="euro eur یورو europe"><div class="flex items-center gap-3"><div class="text-2xl">🇪🇺</div><div><div class="font-medium text-sm text-main">EUR / PKR</div><div class="text-xs text-muted">Euro</div></div></div><div class="text-right"><div class="font-grotesk font-bold text-lg text-main" data-price="302.80">302.80</div><span class="text-xs text-emerald-400">▲ +0.3%</span></div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5 flex items-center justify-between" data-id="gbp" data-search="british pound gbp پاؤنڈ uk england"><div class="flex items-center gap-3"><div class="text-2xl">🇬🇧</div><div><div class="font-medium text-sm text-main">GBP / PKR</div><div class="text-xs text-muted">British Pound</div></div></div><div class="text-right"><div class="font-grotesk font-bold text-lg text-main" data-price="352.15">352.15</div><span class="text-xs text-emerald-400">▲ +0.5%</span></div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5 flex items-center justify-between" data-id="sar" data-search="saudi riyal sar سعودی ریال"><div class="flex items-center gap-3"><div class="text-2xl">🇸🇦</div><div><div class="font-medium text-sm text-main">SAR / PKR</div><div class="text-xs text-muted">Saudi Riyal</div></div></div><div class="text-right"><div class="font-grotesk font-bold text-lg text-main" data-price="74.25">74.25</div><span class="text-xs text-rose-400">▼ -0.1%</span></div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5 flex items-center justify-between" data-id="aed" data-search="uae dirham aed اماراتی درہم dubai"><div class="flex items-center gap-3"><div class="text-2xl">🇦🇪</div><div><div class="font-medium text-sm text-main">AED / PKR</div><div class="text-xs text-muted">UAE Dirham</div></div></div><div class="text-right"><div class="font-grotesk font-bold text-lg text-main" data-price="75.82">75.82</div><span class="text-xs text-emerald-400">▲ +0.1%</span></div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5 flex items-center justify-between" data-id="inr" data-search="indian rupee inr بھارتی روپیہ"><div class="flex items-center gap-3"><div class="text-2xl">🇮🇳</div><div><div class="font-medium text-sm text-main">INR / PKR</div><div class="text-xs text-muted">Indian Rupee</div></div></div><div class="text-right"><div class="font-grotesk font-bold text-lg text-main" data-price="3.32">3.32</div><span class="text-xs text-muted">— 0.0%</span></div></div>
     </div>
   </div>
 </section>
 
 <!-- Commodities -->
-<section id="commodities" class="relative py-24 md:py-32 border-t border-neutral-800/50">
+<section id="commodities" class="relative py-24 md:py-32 border-t border-main bg-main">
   <div class="max-w-7xl mx-auto px-6">
-    <div class="reveal mb-16">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-600/10 flex items-center justify-center">
-          <iconify-icon icon="lucide:wheat" width="20" class="text-orange-400"></iconify-icon>
-        </div>
-        <span class="text-xs font-semibold uppercase tracking-[0.15em] text-orange-400">Daily Essentials</span>
-      </div>
-      <h2 class="font-display text-3xl md:text-5xl font-500 tracking-tight">Commodity Rates</h2>
-    </div>
-
+    <div class="reveal mb-16"><div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center"><iconify-icon icon="lucide:wheat" width="20" class="text-orange-400"></iconify-icon></div><span class="text-xs font-semibold uppercase tracking-[0.15em] text-orange-400">Daily Essentials</span></div><h2 class="font-display text-3xl md:text-5xl font-500 tracking-tight text-main">Commodity Rates</h2></div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="commodity-grid">
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="sugar">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🧂</span>
-          <span class="text-sm font-medium">Sugar</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="165">₨ 165/kg</div>
-        <div class="text-xs text-rose-400 mt-1">▲ +₨ 5</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="wheat flour">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🌾</span>
-          <span class="text-sm font-medium">Wheat Flour</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="140">₨ 140/kg</div>
-        <div class="text-xs text-emerald-400 mt-1">▼ -₨ 10</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="rice basmati">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🍚</span>
-          <span class="text-sm font-medium">Rice (Basmati)</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="320">₨ 320/kg</div>
-        <div class="text-xs text-neutral-500 mt-1">— No change</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="cooking oil">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🫒</span>
-          <span class="text-sm font-medium">Cooking Oil</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="520">₨ 520/L</div>
-        <div class="text-xs text-rose-400 mt-1">▲ +₨ 15</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="milk fresh">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🥛</span>
-          <span class="text-sm font-medium">Milk (Fresh)</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="250">₨ 250/L</div>
-        <div class="text-xs text-emerald-400 mt-1">▼ -₨ 10</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="chicken">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🍗</span>
-          <span class="text-sm font-medium">Chicken</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="620">₨ 620/kg</div>
-        <div class="text-xs text-rose-400 mt-1">▲ +₨ 30</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="beef">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🥩</span>
-          <span class="text-sm font-medium">Beef</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="1200">₨ 1,200/kg</div>
-        <div class="text-xs text-neutral-500 mt-1">— No change</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="dal moong">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🫘</span>
-          <span class="text-sm font-medium">Dal Moong</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="380">₨ 380/kg</div>
-        <div class="text-xs text-emerald-400 mt-1">▼ -₨ 20</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="eggs">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🥚</span>
-          <span class="text-sm font-medium">Eggs (Dozen)</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="360">₨ 360</div>
-        <div class="text-xs text-rose-400 mt-1">▲ +₨ 20</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="potato">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🥔</span>
-          <span class="text-sm font-medium">Potato</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="60">₨ 60/kg</div>
-        <div class="text-xs text-emerald-400 mt-1">▼ -₨ 15</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="onion">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🧅</span>
-          <span class="text-sm font-medium">Onion</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="120">₨ 120/kg</div>
-        <div class="text-xs text-rose-400 mt-1">▲ +₨ 30</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-5" data-name="tomato">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-xl">🍅</span>
-          <span class="text-sm font-medium">Tomato</span>
-        </div>
-        <div class="font-grotesk text-xl font-bold" data-price="100">₨ 100/kg</div>
-        <div class="text-xs text-emerald-400 mt-1">▼ -₨ 50</div>
-      </div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="sugar" data-search="sugar شکر cheeni"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🧂</span><span class="text-sm font-medium text-main">Sugar</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="165">₨ 165/kg</div><div class="text-xs text-rose-400 mt-1">▲ +₨ 5</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="wheat" data-search="wheat flour آٹا aatta"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🌾</span><span class="text-sm font-medium text-main">Wheat Flour</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="140">₨ 140/kg</div><div class="text-xs text-emerald-400 mt-1">▼ -₨ 10</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="rice" data-search="rice basmati چاول chawal"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🍚</span><span class="text-sm font-medium text-main">Rice (Basmati)</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="320">₨ 320/kg</div><div class="text-xs text-muted mt-1">— No change</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="oil" data-search="cooking oil تیل ghee"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🫒</span><span class="text-sm font-medium text-main">Cooking Oil</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="520">₨ 520/L</div><div class="text-xs text-rose-400 mt-1">▲ +₨ 15</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="milk" data-search="milk دودھ doodh fresh"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🥛</span><span class="text-sm font-medium text-main">Milk (Fresh)</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="250">₨ 250/L</div><div class="text-xs text-emerald-400 mt-1">▼ -₨ 10</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="chicken" data-search="chicken مرغی murghi"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🍗</span><span class="text-sm font-medium text-main">Chicken</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="620">₨ 620/kg</div><div class="text-xs text-rose-400 mt-1">▲ +₨ 30</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="beef" data-search="beef گائے کا گوشت gosht"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🥩</span><span class="text-sm font-medium text-main">Beef</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="1200">₨ 1,200/kg</div><div class="text-xs text-muted mt-1">— No change</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="dal" data-search="dal moong دال daal pulse"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🫘</span><span class="text-sm font-medium text-main">Dal Moong</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="380">₨ 380/kg</div><div class="text-xs text-emerald-400 mt-1">▼ -₨ 20</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="eggs" data-search="eggs انڈے ande"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🥚</span><span class="text-sm font-medium text-main">Eggs (Dozen)</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="360">₨ 360</div><div class="text-xs text-rose-400 mt-1">▲ +₨ 20</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="potato" data-search="potato آلو aloo"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🥔</span><span class="text-sm font-medium text-main">Potato</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="60">₨ 60/kg</div><div class="text-xs text-emerald-400 mt-1">▼ -₨ 15</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="onion" data-search="onion پیاز pyaz"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🧅</span><span class="text-sm font-medium text-main">Onion</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="120">₨ 120/kg</div><div class="text-xs text-rose-400 mt-1">▲ +₨ 30</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-5" data-id="tomato" data-search="tomato ٹماٹر tamatar"><div class="flex items-center gap-2 mb-3"><span class="text-xl">🍅</span><span class="text-sm font-medium text-main">Tomato</span></div><div class="font-grotesk text-xl font-bold text-main" data-price="100">₨ 100/kg</div><div class="text-xs text-emerald-400 mt-1">▼ -₨ 50</div></div>
     </div>
   </div>
 </section>
 
-<!-- Crypto Section -->
-<section id="crypto" class="relative py-24 md:py-32 border-t border-neutral-800/50">
+<!-- Crypto -->
+<section id="crypto" class="relative py-24 md:py-32 border-t border-main bg-main">
   <div class="max-w-7xl mx-auto px-6">
-    <div class="reveal mb-16">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-600/10 flex items-center justify-center">
-          <iconify-icon icon="lucide:bitcoin" width="20" class="text-purple-400"></iconify-icon>
-        </div>
-        <span class="text-xs font-semibold uppercase tracking-[0.15em] text-purple-400">Digital Assets</span>
-      </div>
-      <h2 class="font-display text-3xl md:text-5xl font-500 tracking-tight">Crypto Prices</h2>
-    </div>
-
+    <div class="reveal mb-16"><div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center"><iconify-icon icon="lucide:bitcoin" width="20" class="text-purple-400"></iconify-icon></div><span class="text-xs font-semibold uppercase tracking-[0.15em] text-purple-400">Digital Assets</span></div><h2 class="font-display text-3xl md:text-5xl font-500 tracking-tight text-main">Crypto Prices</h2></div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="crypto-grid">
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-name="bitcoin btc">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center text-xl">₿</div>
-            <div>
-              <div class="font-medium text-sm">Bitcoin</div>
-              <div class="text-xs text-neutral-500">BTC</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+2.5%
-          </span>
-        </div>
-        <div class="font-grotesk text-2xl font-bold mb-1" data-price="104200">$104,200</div>
-        <div class="text-xs text-neutral-500">₨ 29,018,700</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-name="ethereum eth">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-xl">Ξ</div>
-            <div>
-              <div class="font-medium text-sm">Ethereum</div>
-              <div class="text-xs text-neutral-500">ETH</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+3.1%
-          </span>
-        </div>
-        <div class="font-grotesk text-2xl font-bold mb-1" data-price="2520">$2,520</div>
-        <div class="text-xs text-neutral-500">₨ 701,860</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-name="solana sol">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center text-xl">◎</div>
-            <div>
-              <div class="font-medium text-sm">Solana</div>
-              <div class="text-xs text-neutral-500">SOL</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-rose-400 bg-rose-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-down" width="10"></iconify-icon>-1.8%
-          </span>
-        </div>
-        <div class="font-grotesk text-2xl font-bold mb-1" data-price="172">$172</div>
-        <div class="text-xs text-neutral-500">₨ 47,902</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-name="binance bnb">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-yellow-500/10 flex items-center justify-center text-xl">◆</div>
-            <div>
-              <div class="font-medium text-sm">BNB</div>
-              <div class="text-xs text-neutral-500">BNB</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+0.9%
-          </span>
-        </div>
-        <div class="font-grotesk text-2xl font-bold mb-1" data-price="665">$665</div>
-        <div class="text-xs text-neutral-500">₨ 185,225</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-name="xrp ripple">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-cyan-500/10 flex items-center justify-center text-xl">✕</div>
-            <div>
-              <div class="font-medium text-sm">XRP</div>
-              <div class="text-xs text-neutral-500">XRP</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+5.2%
-          </span>
-        </div>
-        <div class="font-grotesk text-2xl font-bold mb-1" data-price="2.45">$2.45</div>
-        <div class="text-xs text-neutral-500">₨ 682</div>
-      </div>
-
-      <div class="rate-card stagger-child rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6" data-name="dogecoin doge">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center text-xl">Ð</div>
-            <div>
-              <div class="font-medium text-sm">Dogecoin</div>
-              <div class="text-xs text-neutral-500">DOGE</div>
-            </div>
-          </div>
-          <span class="flex items-center gap-1 text-xs font-medium text-rose-400 bg-rose-400/10 px-2 py-1 rounded-full">
-            <iconify-icon icon="lucide:trending-down" width="10"></iconify-icon>-3.4%
-          </span>
-        </div>
-        <div class="font-grotesk text-2xl font-bold mb-1" data-price="0.22">$0.22</div>
-        <div class="text-xs text-neutral-500">₨ 61.27</div>
-      </div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-id="btc" data-search="bitcoin btc بٹ کوین"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center text-xl">₿</div><div><div class="font-medium text-sm text-main">Bitcoin</div><div class="text-xs text-muted">BTC</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+2.5%</span></div><div class="font-grotesk text-2xl font-bold mb-1 text-main" data-price="104200">$104,200</div><div class="text-xs text-muted">₨ 29,018,700</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-id="eth" data-search="ethereum eth ایتھیریم"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-xl">Ξ</div><div><div class="font-medium text-sm text-main">Ethereum</div><div class="text-xs text-muted">ETH</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+3.1%</span></div><div class="font-grotesk text-2xl font-bold mb-1 text-main" data-price="2520">$2,520</div><div class="text-xs text-muted">₨ 701,860</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-id="sol" data-search="solana sol سولانا"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center text-xl">◎</div><div><div class="font-medium text-sm text-main">Solana</div><div class="text-xs text-muted">SOL</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-rose-400 bg-rose-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-down" width="10"></iconify-icon>-1.8%</span></div><div class="font-grotesk text-2xl font-bold mb-1 text-main" data-price="172">$172</div><div class="text-xs text-muted">₨ 47,902</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-id="bnb" data-search="binance bnb بائیننس"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-yellow-500/10 flex items-center justify-center text-xl">◆</div><div><div class="font-medium text-sm text-main">BNB</div><div class="text-xs text-muted">BNB</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+0.9%</span></div><div class="font-grotesk text-2xl font-bold mb-1 text-main" data-price="665">$665</div><div class="text-xs text-muted">₨ 185,225</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-id="xrp" data-search="xrp ripple رپل"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-cyan-500/10 flex items-center justify-center text-xl">✕</div><div><div class="font-medium text-sm text-main">XRP</div><div class="text-xs text-muted">XRP</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-up" width="10"></iconify-icon>+5.2%</span></div><div class="font-grotesk text-2xl font-bold mb-1 text-main" data-price="2.45">$2.45</div><div class="text-xs text-muted">₨ 682</div></div>
+      <div class="rate-card stagger-child rounded-2xl border border-main bg-card p-6" data-id="doge" data-search="dogecoin doge ڈوج کوئن"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center text-xl">Ð</div><div><div class="font-medium text-sm text-main">Dogecoin</div><div class="text-xs text-muted">DOGE</div></div></div><span class="flex items-center gap-1 text-xs font-medium text-rose-400 bg-rose-400/10 px-2 py-1 rounded-full"><iconify-icon icon="lucide:trending-down" width="10"></iconify-icon>-3.4%</span></div><div class="font-grotesk text-2xl font-bold mb-1 text-main" data-price="0.22">$0.22</div><div class="text-xs text-muted">₨ 61.27</div></div>
     </div>
   </div>
 </section>
 
-<!-- Last Updated Info -->
-<section class="py-12 border-t border-neutral-800/50">
+<!-- Last Updated -->
+<section class="py-12 border-t border-main bg-main">
   <div class="max-w-7xl mx-auto px-6">
-    <div class="reveal flex flex-col md:flex-row items-center justify-between gap-4 p-6 rounded-2xl border border-neutral-800 bg-neutral-900/30">
-      <div class="flex items-center gap-3">
-        <iconify-icon icon="lucide:clock" width="18" class="text-neutral-500"></iconify-icon>
-        <span class="text-sm text-neutral-400">Last Updated: <span id="last-updated" class="text-white font-medium"></span></span>
-      </div>
-      <div class="flex items-center gap-3">
-        <div class="live-dot"></div>
-        <span class="text-sm text-neutral-400">Auto-refreshes every <span class="text-cyan-400 font-medium">60 seconds</span></span>
-      </div>
-      <button onclick="refreshRates()" class="flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-700 text-xs font-medium text-neutral-300 hover:bg-neutral-800 transition-colors active:scale-95">
-        <iconify-icon icon="lucide:refresh-cw" width="12" id="refresh-icon"></iconify-icon>
-        Refresh Now
-      </button>
+    <div class="reveal flex flex-col md:flex-row items-center justify-between gap-4 p-6 rounded-2xl border border-main bg-card">
+      <div class="flex items-center gap-3"><iconify-icon icon="lucide:clock" width="18" class="text-muted"></iconify-icon><span class="text-sm text-sub">Last Updated: <span id="last-updated" class="text-main font-medium"></span></span></div>
+      <div class="flex items-center gap-3"><div class="live-dot"></div><span class="text-sm text-sub">Auto-refreshes every <span class="text-cyan-400 font-medium">60 seconds</span></span></div>
+      <button onclick="refreshRates()" class="flex items-center gap-2 px-4 py-2 rounded-full border border-main text-xs font-medium text-sub hover-bg transition-colors active:scale-95"><iconify-icon icon="lucide:refresh-cw" width="12" id="refresh-icon"></iconify-icon>Refresh Now</button>
     </div>
   </div>
 </section>
 
-<!-- Developer Contact Section -->
-<section id="contact" class="relative py-24 md:py-32 border-t border-neutral-800/50 overflow-hidden">
-  <!-- Background -->
-  <div class="orb w-[400px] h-[400px] bg-cyan-500 top-0 right-0 animate-float"></div>
-  <div class="orb w-[300px] h-[300px] bg-purple-500 bottom-0 left-0 animate-float-delay"></div>
-
+<!-- Developer Contact -->
+<section id="contact" class="relative py-24 md:py-32 border-t border-main bg-main overflow-hidden">
   <div class="relative z-10 max-w-7xl mx-auto px-6">
     <div class="reveal text-center mb-16">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-800 bg-neutral-900/50 mb-6">
-        <iconify-icon icon="lucide:code-2" width="14" class="text-cyan-400"></iconify-icon>
-        <span class="text-xs font-medium text-neutral-300">Developer</span>
-      </div>
-      <h2 class="font-display text-3xl md:text-5xl font-500 tracking-tight mb-4">Built With ❤️ By</h2>
-      <p class="text-neutral-400 font-light max-w-md mx-auto">Passionate about creating beautiful, functional web experiences</p>
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-main bg-card mb-6"><iconify-icon icon="lucide:code-2" width="14" class="text-cyan-400"></iconify-icon><span class="text-xs font-medium text-sub">Developer</span></div>
+      <h2 class="font-display text-3xl md:text-5xl font-500 tracking-tight text-main mb-4">Built With ❤️ By</h2>
+      <p class="text-sub font-light max-w-md mx-auto">Passionate about creating beautiful, functional web experiences</p>
     </div>
-
-    <!-- Developer Card -->
     <div class="reveal max-w-lg mx-auto">
-      <div class="contact-card rounded-3xl border border-neutral-800 bg-neutral-900/50 backdrop-blur-sm p-8 md:p-10 text-center relative overflow-hidden">
-        <!-- Shimmer effect -->
-        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.02] to-transparent" style="background-size:200% 100%; animation: shimmer 3s linear infinite;"></div>
-        
-        <!-- Avatar -->
-        <div class="relative w-24 h-24 mx-auto mb-6">
-          <div class="w-24 h-24 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 p-[2px]">
-            <div class="w-full h-full rounded-full bg-neutral-900 flex items-center justify-center">
-              <span class="font-display text-3xl font-600 text-white">AN</span>
-            </div>
-          </div>
-          <div class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-emerald-500 border-4 border-neutral-900 flex items-center justify-center">
-            <iconify-icon icon="lucide:check" width="12" class="text-white"></iconify-icon>
-          </div>
-        </div>
-
-        <!-- Name -->
-        <h3 class="font-display text-2xl md:text-3xl font-500 tracking-tight mb-2">Amir Nazeer</h3>
+      <div class="contact-card contact-gradient rounded-3xl border border-main p-8 md:p-10 text-center relative overflow-hidden">
+        <div class="relative w-24 h-24 mx-auto mb-6"><div class="w-24 h-24 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 p-[2px]"><div class="w-full h-full rounded-full bg-card-solid flex items-center justify-center"><span class="font-display text-3xl font-600 text-main">AN</span></div></div><div class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-emerald-500 border-4 border-card-solid flex items-center justify-center"><iconify-icon icon="lucide:check" width="12" class="text-white"></iconify-icon></div></div>
+        <h3 class="font-display text-2xl md:text-3xl font-500 tracking-tight text-main mb-2">Amir Nazeer</h3>
         <p class="text-cyan-400 text-sm font-medium mb-6">Full-Stack Developer</p>
-
-        <!-- Contact Links -->
         <div class="space-y-3">
-          <a href="tel:+923160723923" class="flex items-center gap-4 p-4 rounded-xl border border-neutral-800 bg-neutral-800/30 hover:bg-neutral-800/60 hover:border-neutral-700 transition-all duration-300 group">
-            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
-              <iconify-icon icon="lucide:phone" width="18" class="text-cyan-400"></iconify-icon>
-            </div>
-            <div class="text-left flex-1">
-              <div class="text-xs text-neutral-500">Phone</div>
-              <div class="text-sm font-medium">+92 316 0723923</div>
-            </div>
-            <iconify-icon icon="lucide:arrow-up-right" width="14" class="text-neutral-600 group-hover:text-cyan-400 transition-colors"></iconify-icon>
-          </a>
-
-          <a href="https://wa.me/923160723923" target="_blank" class="flex items-center gap-4 p-4 rounded-xl border border-neutral-800 bg-neutral-800/30 hover:bg-green-500/10 hover:border-green-500/20 transition-all duration-300 group">
-            <div class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
-              <iconify-icon icon="lucide:message-circle" width="18" class="text-green-400"></iconify-icon>
-            </div>
-            <div class="text-left flex-1">
-              <div class="text-xs text-neutral-500">WhatsApp</div>
-              <div class="text-sm font-medium">0316 0723923</div>
-            </div>
-            <iconify-icon icon="lucide:arrow-up-right" width="14" class="text-neutral-600 group-hover:text-green-400 transition-colors"></iconify-icon>
-          </a>
-
-          <a href="https://github.com/AmirNazeer16" target="_blank" class="flex items-center gap-4 p-4 rounded-xl border border-neutral-800 bg-neutral-800/30 hover:bg-purple-500/10 hover:border-purple-500/20 transition-all duration-300 group">
-            <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
-              <iconify-icon icon="lucide:github" width="18" class="text-purple-400"></iconify-icon>
-            </div>
-            <div class="text-left flex-1">
-              <div class="text-xs text-neutral-500">GitHub</div>
-              <div class="text-sm font-medium">AmirNazeer16</div>
-            </div>
-            <iconify-icon icon="lucide:arrow-up-right" width="14" class="text-neutral-600 group-hover:text-purple-400 transition-colors"></iconify-icon>
-          </a>
+          <a href="tel:+923160723923" class="flex items-center gap-4 p-4 rounded-xl border border-main bg-card hover:border-hover transition-all duration-300 group"><div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center group-hover:bg-cyan-500/20"><iconify-icon icon="lucide:phone" width="18" class="text-cyan-400"></iconify-icon></div><div class="text-left flex-1"><div class="text-xs text-muted">Phone</div><div class="text-sm font-medium text-main">+92 316 0723923</div></div><iconify-icon icon="lucide:arrow-up-right" width="14" class="text-muted group-hover:text-cyan-400"></iconify-icon></a>
+          <a href="https://wa.me/923160723923" target="_blank" class="flex items-center gap-4 p-4 rounded-xl border border-main bg-card hover:border-green-500/20 transition-all duration-300 group"><div class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center group-hover:bg-green-500/20"><iconify-icon icon="lucide:message-circle" width="18" class="text-green-400"></iconify-icon></div><div class="text-left flex-1"><div class="text-xs text-muted">WhatsApp</div><div class="text-sm font-medium text-main">0316 0723923</div></div><iconify-icon icon="lucide:arrow-up-right" width="14" class="text-muted group-hover:text-green-400"></iconify-icon></a>
+          <a href="https://github.com/AmirNazeer16" target="_blank" class="flex items-center gap-4 p-4 rounded-xl border border-main bg-card hover:border-purple-500/20 transition-all duration-300 group"><div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center group-hover:bg-purple-500/20"><iconify-icon icon="lucide:github" width="18" class="text-purple-400"></iconify-icon></div><div class="text-left flex-1"><div class="text-xs text-muted">GitHub</div><div class="text-sm font-medium text-main">AmirNazeer16</div></div><iconify-icon icon="lucide:arrow-up-right" width="14" class="text-muted group-hover:text-purple-400"></iconify-icon></a>
         </div>
-
-        <!-- Social proof -->
-        <div class="mt-8 pt-6 border-t border-neutral-800 flex items-center justify-center gap-6">
-          <div class="text-center">
-            <div class="font-grotesk font-bold text-lg">50+</div>
-            <div class="text-xs text-neutral-500">Projects</div>
-          </div>
-          <div class="w-px h-8 bg-neutral-800"></div>
-          <div class="text-center">
-            <div class="font-grotesk font-bold text-lg">2+</div>
-            <div class="text-xs text-neutral-500">Years Exp</div>
-          </div>
-          <div class="w-px h-8 bg-neutral-800"></div>
-          <div class="text-center">
-            <div class="font-grotesk font-bold text-lg">100%</div>
-            <div class="text-xs text-neutral-500">Dedication</div>
-          </div>
+        <div class="mt-8 pt-6 border-t border-main flex items-center justify-center gap-6">
+          <div class="text-center"><div class="font-grotesk font-bold text-lg text-main">50+</div><div class="text-xs text-muted">Projects</div></div>
+          <div class="w-px h-8 border-main"></div>
+          <div class="text-center"><div class="font-grotesk font-bold text-lg text-main">2+</div><div class="text-xs text-muted">Years Exp</div></div>
+          <div class="w-px h-8 border-main"></div>
+          <div class="text-center"><div class="font-grotesk font-bold text-lg text-main">100%</div><div class="text-xs text-muted">Dedication</div></div>
         </div>
       </div>
     </div>
@@ -1020,52 +406,170 @@ tailwind.config = {
 </section>
 
 <!-- Footer -->
-<footer class="border-t border-neutral-800/50 py-12">
+<footer class="border-t footer-border py-12 bg-main">
   <div class="max-w-7xl mx-auto px-6">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-2">
-        <div class="w-6 h-6 rounded-md bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center">
-          <iconify-icon icon="lucide:trending-up" width="12" class="text-white"></iconify-icon>
-        </div>
-        <span class="font-grotesk font-bold text-sm">LocalRates</span>
-      </div>
-      <p class="text-xs text-neutral-500 text-center">© 2025 LocalRates. All rates are indicative and sourced from local markets. Developed by <span class="text-cyan-400">Amir Nazeer</span></p>
-      <div class="flex items-center gap-4">
-        <a href="https://github.com/AmirNazeer16" target="_blank" class="text-neutral-500 hover:text-white transition-colors">
-          <iconify-icon icon="lucide:github" width="18"></iconify-icon>
-        </a>
-        <a href="https://wa.me/923160723923" target="_blank" class="text-neutral-500 hover:text-white transition-colors">
-          <iconify-icon icon="lucide:message-circle" width="18"></iconify-icon>
-        </a>
-        <a href="tel:+923160723923" class="text-neutral-500 hover:text-white transition-colors">
-          <iconify-icon icon="lucide:phone" width="18"></iconify-icon>
-        </a>
-      </div>
+      <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-md bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center"><iconify-icon icon="lucide:trending-up" width="12" class="text-white"></iconify-icon></div><span class="font-grotesk font-bold text-sm text-main">LocalRates</span></div>
+      <p class="text-xs text-muted text-center">© 2025 LocalRates. Developed by <span class="text-cyan-400">Amir Nazeer</span></p>
+      <div class="flex items-center gap-4"><a href="https://github.com/AmirNazeer16" target="_blank" class="text-muted hover:text-main"><iconify-icon icon="lucide:github" width="18"></iconify-icon></a><a href="https://wa.me/923160723923" target="_blank" class="text-muted hover:text-main"><iconify-icon icon="lucide:message-circle" width="18"></iconify-icon></a><a href="tel:+923160723923" class="text-muted hover:text-main"><iconify-icon icon="lucide:phone" width="18"></iconify-icon></a></div>
     </div>
   </div>
 </footer>
 
 <!-- Back to top -->
-<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-cyan-500 text-white flex items-center justify-center shadow-lg shadow-cyan-500/25 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:bg-cyan-400 active:scale-90">
-  <iconify-icon icon="lucide:arrow-up" width="20"></iconify-icon>
-</button>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-cyan-500 text-white flex items-center justify-center shadow-lg shadow-cyan-500/25 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:bg-cyan-400 active:scale-90"><iconify-icon icon="lucide:arrow-up" width="20"></iconify-icon></button>
 
 <script>
-// ============ DATA ============
-const rates = {
-  gold24k: 275500, gold22k: 252563, gold24k10g: 236174, gold21k: 241063,
-  silver: 3250, silverkg: 278570,
-  usd: 278.50, eur: 302.80, gbp: 352.15, sar: 74.25, aed: 75.82, inr: 3.32,
-  sugar: 165, wheat: 140, rice: 320, oil: 520, milk: 250, chicken: 620,
-  beef: 1200, dal: 380, eggs: 360, potato: 60, onion: 120, tomato: 100,
-  btc: 104200, eth: 2520, sol: 172, bnb: 665, xrp: 2.45, doge: 0.22
-};
+const currencyRates = { USD: 278.50, EUR: 302.80, GBP: 352.15, SAR: 74.25, AED: 75.82, INR: 3.32, PKR: 1 };
 
-const currencyRates = {
-  USD: 278.50, EUR: 302.80, GBP: 352.15, SAR: 74.25, AED: 75.82, INR: 3.32, PKR: 1
-};
+// ============ SEARCH DATABASE ============
+const searchDB = [
+  // Metals
+  { id: 'gold-24k-tola', name: 'Gold 24K (Per Tola)', category: 'Precious Metals', icon: '🥇', price: '₨ 275,500', keywords: 'gold 24k per tola sona سونا 24 carat' },
+  { id: 'gold-22k-tola', name: 'Gold 22K (Per Tola)', category: 'Precious Metals', icon: '🥇', price: '₨ 252,563', keywords: 'gold 22k per tola sona سونا 22 carat' },
+  { id: 'gold-24k-10g', name: 'Gold 24K (Per 10g)', category: 'Precious Metals', icon: '🥇', price: '₨ 236,174', keywords: 'gold 24k per 10 gram sona سونا' },
+  { id: 'gold-21k-tola', name: 'Gold 21K (Per Tola)', category: 'Precious Metals', icon: '🥇', price: '₨ 241,063', keywords: 'gold 21k per tola sona سونا 21 carat' },
+  { id: 'silver-tola', name: 'Silver (Per Tola)', category: 'Precious Metals', icon: '🪙', price: '₨ 3,250', keywords: 'silver per tola chandi چاندی' },
+  { id: 'silver-kg', name: 'Silver (Per KG)', category: 'Precious Metals', icon: '🪙', price: '₨ 278,570', keywords: 'silver per kilogram kg chandi چاندی' },
+  // Currency
+  { id: 'usd', name: 'US Dollar (USD/PKR)', category: 'Currency', icon: '💵', price: '278.50', keywords: 'usd dollar american ڈالر' },
+  { id: 'eur', name: 'Euro (EUR/PKR)', category: 'Currency', icon: '🇪🇺', price: '302.80', keywords: 'euro eur یورو europe' },
+  { id: 'gbp', name: 'British Pound (GBP/PKR)', category: 'Currency', icon: '🇬🇧', price: '352.15', keywords: 'british pound gbp پاؤنڈ uk' },
+  { id: 'sar', name: 'Saudi Riyal (SAR/PKR)', category: 'Currency', icon: '🇸🇦', price: '74.25', keywords: 'saudi riyal sar سعودی ریال' },
+  { id: 'aed', name: 'UAE Dirham (AED/PKR)', category: 'Currency', icon: '🇦🇪', price: '75.82', keywords: 'uae dirham aed اماراتی درہم dubai' },
+  { id: 'inr', name: 'Indian Rupee (INR/PKR)', category: 'Currency', icon: '🇮🇳', price: '3.32', keywords: 'indian rupee inr بھارتی روپیہ' },
+  // Commodities
+  { id: 'sugar', name: 'Sugar (Per KG)', category: 'Commodities', icon: '🧂', price: '₨ 165', keywords: 'sugar شکر cheeni' },
+  { id: 'wheat', name: 'Wheat Flour (Per KG)', category: 'Commodities', icon: '🌾', price: '₨ 140', keywords: 'wheat flour آٹا aatta' },
+  { id: 'rice', name: 'Rice Basmati (Per KG)', category: 'Commodities', icon: '🍚', price: '₨ 320', keywords: 'rice basmati چاول chawal' },
+  { id: 'oil', name: 'Cooking Oil (Per L)', category: 'Commodities', icon: '🫒', price: '₨ 520', keywords: 'cooking oil تیل ghee' },
+  { id: 'milk', name: 'Milk Fresh (Per L)', category: 'Commodities', icon: '🥛', price: '₨ 250', keywords: 'milk دودھ doodh fresh' },
+  { id: 'chicken', name: 'Chicken (Per KG)', category: 'Commodities', icon: '🍗', price: '₨ 620', keywords: 'chicken مرغی murghi' },
+  { id: 'beef', name: 'Beef (Per KG)', category: 'Commodities', icon: '🥩', price: '₨ 1,200', keywords: 'beef گائے کا گوشت gosht' },
+  { id: 'dal', name: 'Dal Moong (Per KG)', category: 'Commodities', icon: '🫘', price: '₨ 380', keywords: 'dal moong دال daal pulse' },
+  { id: 'eggs', name: 'Eggs (Dozen)', category: 'Commodities', icon: '🥚', price: '₨ 360', keywords: 'eggs انڈے ande' },
+  { id: 'potato', name: 'Potato (Per KG)', category: 'Commodities', icon: '🥔', price: '₨ 60', keywords: 'potato آلو aloo' },
+  { id: 'onion', name: 'Onion (Per KG)', category: 'Commodities', icon: '🧅', price: '₨ 120', keywords: 'onion پیاز pyaz' },
+  { id: 'tomato', name: 'Tomato (Per KG)', category: 'Commodities', icon: '🍅', price: '₨ 100', keywords: 'tomato ٹماٹر tamatar' },
+  // Crypto
+  { id: 'btc', name: 'Bitcoin (BTC)', category: 'Crypto', icon: '₿', price: '$104,200', keywords: 'bitcoin btc بٹ کوین' },
+  { id: 'eth', name: 'Ethereum (ETH)', category: 'Crypto', icon: 'Ξ', price: '$2,520', keywords: 'ethereum eth ایتھیریم' },
+  { id: 'sol', name: 'Solana (SOL)', category: 'Crypto', icon: '◎', price: '$172', keywords: 'solana sol سولانا' },
+  { id: 'bnb', name: 'BNB', category: 'Crypto', icon: '◆', price: '$665', keywords: 'binance bnb بائیننس' },
+  { id: 'xrp', name: 'XRP (Ripple)', category: 'Crypto', icon: '✕', price: '$2.45', keywords: 'xrp ripple رپل' },
+  { id: 'doge', name: 'Dogecoin (DOGE)', category: 'Crypto', icon: 'Ð', price: '$0.22', keywords: 'dogecoin doge ڈوج کوئن' },
+];
 
-// ============ TICKER ============
+function handleSearch(query) {
+  const dropdown = document.getElementById('search-dropdown');
+  const clearBtn = document.getElementById('search-clear');
+  const q = query.toLowerCase().trim();
+  
+  if (q) { clearBtn.classList.remove('hidden'); clearBtn.classList.add('flex'); } 
+  else { clearBtn.classList.add('hidden'); clearBtn.classList.remove('flex'); }
+  
+  if (!q) { dropdown.classList.remove('visible'); return; }
+  
+  const results = searchDB.filter(item => {
+    const searchStr = (item.name + ' ' + item.keywords).toLowerCase();
+    return searchStr.includes(q);
+  });
+  
+  if (results.length === 0) {
+    dropdown.innerHTML = `
+      <div class="p-6 text-center">
+        <iconify-icon icon="lucide:search-x" width="24" class="text-muted mb-2"></iconify-icon>
+        <p class="text-sm text-muted">No rates found for "<span class="text-sub">${query}</span>"</p>
+        <p class="text-xs text-muted mt-1">Try: gold, dollar, sugar, chicken, btc</p>
+      </div>`;
+    dropdown.classList.add('visible');
+    return;
+  }
+  
+  const categoryColors = {
+    'Precious Metals': 'text-yellow-400 bg-yellow-400/10',
+    'Currency': 'text-cyan-400 bg-cyan-400/10',
+    'Commodities': 'text-orange-400 bg-orange-400/10',
+    'Crypto': 'text-purple-400 bg-purple-400/10'
+  };
+  
+  dropdown.innerHTML = `
+    <div class="px-4 py-2 border-b border-main flex items-center justify-between">
+      <span class="text-[10px] text-muted uppercase tracking-wider">${results.length} result${results.length>1?'s':''}</span>
+      <span class="text-[10px] text-muted">Click to jump</span>
+    </div>
+    ${results.map(item => {
+      const colorClass = categoryColors[item.category] || 'text-sub bg-card';
+      const nameHtml = highlightMatch(item.name, q);
+      return `
+        <div class="search-item" onclick="jumpToRate('${item.id}')">
+          <span class="text-lg flex-shrink-0">${item.icon}</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-main truncate">${nameHtml}</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="text-[10px] px-1.5 py-0.5 rounded ${colorClass}">${item.category}</span>
+              <span class="text-xs text-muted">${item.price}</span>
+            </div>
+          </div>
+          <iconify-icon icon="lucide:arrow-right" width="14" class="text-muted flex-shrink-0"></iconify-icon>
+        </div>`;
+    }).join('')}`;
+  
+  dropdown.classList.add('visible');
+}
+
+function highlightMatch(text, query) {
+  if (!query) return text;
+  const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return text.replace(regex, '<mark>$1</mark>');
+}
+
+function jumpToRate(id) {
+  const card = document.querySelector(`[data-id="${id}"]`);
+  if (!card) return;
+  
+  // Close dropdown and clear search
+  document.getElementById('search-dropdown').classList.remove('visible');
+  document.getElementById('search-input').value = '';
+  document.getElementById('search-clear').classList.add('hidden');
+  document.getElementById('search-clear').classList.remove('flex');
+  
+  // Make sure card is visible (remove any filter hiding)
+  card.style.display = '';
+  
+  // Scroll to card
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  
+  // Highlight animation
+  card.classList.add('highlighted');
+  setTimeout(() => card.classList.remove('highlighted'), 2000);
+}
+
+function quickSearch(term) {
+  const input = document.getElementById('search-input');
+  input.value = term;
+  input.focus();
+  handleSearch(term);
+}
+
+function clearSearch() {
+  const input = document.getElementById('search-input');
+  input.value = '';
+  document.getElementById('search-dropdown').classList.remove('visible');
+  document.getElementById('search-clear').classList.add('hidden');
+  document.getElementById('search-clear').classList.remove('flex');
+  input.focus();
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  const wrapper = document.getElementById('search-wrapper');
+  if (wrapper && !wrapper.contains(e.target)) {
+    document.getElementById('search-dropdown').classList.remove('visible');
+  }
+});
+
+// ============ OTHER FUNCTIONS ============
 function buildTicker() {
   const items = [
     { label: 'Gold 24K', value: '₨ 275,500', change: '+0.8%', up: true },
@@ -1077,17 +581,10 @@ function buildTicker() {
     { label: 'SAR/PKR', value: '74.25', change: '-0.1%', up: false },
     { label: 'GBP/PKR', value: '352.15', change: '+0.5%', up: true },
   ];
-  const html = items.map(i => `
-    <div class="flex items-center gap-3 px-4">
-      <span class="text-xs text-neutral-500">${i.label}</span>
-      <span class="text-xs font-medium text-white">${i.value}</span>
-      <span class="text-xs ${i.up ? 'text-emerald-400' : 'text-rose-400'}">${i.change}</span>
-    </div>
-  `).join('');
-  document.getElementById('ticker-track').innerHTML = html + html; // Duplicate for seamless loop
+  const html = items.map(i => `<div class="flex items-center gap-3 px-4"><span class="text-xs text-muted">${i.label}</span><span class="text-xs font-medium text-main">${i.value}</span><span class="text-xs ${i.up ? 'text-emerald-400' : 'text-rose-400'}">${i.change}</span></div>`).join('');
+  document.getElementById('ticker-track').innerHTML = html + html;
 }
 
-// ============ TIME ============
 function updateTime() {
   const now = new Date();
   const time = now.toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
@@ -1096,199 +593,103 @@ function updateTime() {
   document.getElementById('last-updated').textContent = `${date} at ${time}`;
 }
 
-// ============ CURRENCY CONVERTER ============
 function convertCurrency() {
   const amount = parseFloat(document.getElementById('convert-amount').value) || 0;
   const from = document.getElementById('convert-from').value;
   const to = document.getElementById('convert-to').value;
-  
   const inPKR = amount * (currencyRates[from] || 1);
   const result = inPKR / (currencyRates[to] || 1);
-  
   const symbols = { PKR: '₨', USD: '$', EUR: '€', GBP: '£', SAR: '﷼', AED: 'د.إ', INR: '₹' };
-  const symbol = symbols[to] || '';
-  
-  document.getElementById('convert-result').textContent = `${symbol} ${result.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  document.getElementById('convert-result').textContent = `${symbols[to] || ''} ${result.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function swapCurrencies() {
   const from = document.getElementById('convert-from');
   const to = document.getElementById('convert-to');
-  const temp = from.value;
-  from.value = to.value;
-  to.value = temp;
+  [from.value, to.value] = [to.value, from.value];
   convertCurrency();
 }
 
-// ============ FILTER ============
 function filterCategory(btn, category) {
   document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
-  
   document.querySelectorAll('#metals-grid .rate-card').forEach(card => {
-    if (category === 'all' || card.dataset.category === category) {
-      card.style.display = '';
-      card.style.animation = 'scaleIn 0.4s ease-out forwards';
-    } else {
-      card.style.display = 'none';
-    }
+    card.style.display = (category === 'all' || card.dataset.category === category) ? '' : 'none';
   });
 }
 
-function filterRates(query) {
-  const q = query.toLowerCase().trim();
-  document.querySelectorAll('.rate-card').forEach(card => {
-    const name = (card.dataset.name || '').toLowerCase();
-    const text = card.textContent.toLowerCase();
-    if (!q || name.includes(q) || text.includes(q)) {
-      card.style.display = '';
-    } else {
-      card.style.display = 'none';
-    }
-  });
-}
-
-// ============ REFRESH (Simulated) ============
 function refreshRates() {
-  const icon = document.getElementById('refresh-icon');
-  icon.style.animation = 'rotateSlow 0.5s linear';
-  
   showToast('Refreshing rates...', 'info');
-  
   setTimeout(() => {
-    icon.style.animation = '';
-    // Simulate small price changes
     document.querySelectorAll('[data-price]').forEach(el => {
       const base = parseFloat(el.dataset.price);
-      const change = base * (Math.random() * 0.004 - 0.002); // ±0.2%
-      const newVal = Math.round(base + change);
-      el.dataset.price = newVal;
-      
+      const change = base * (Math.random() * 0.004 - 0.002);
       const isUp = change >= 0;
       el.classList.add(isUp ? 'price-up' : 'price-down');
       setTimeout(() => el.classList.remove('price-up', 'price-down'), 600);
     });
-    
     updateTime();
-    showToast('Rates updated successfully!', 'success');
+    showToast('Rates updated!', 'success');
   }, 800);
 }
 
-// ============ TOAST ============
 function showToast(message, type = 'info') {
   const container = document.getElementById('toast-container');
   const toast = document.createElement('div');
-  
-  const colors = {
-    info: 'border-cyan-500/30 bg-cyan-500/10',
-    success: 'border-emerald-500/30 bg-emerald-500/10',
-    error: 'border-rose-500/30 bg-rose-500/10'
-  };
-  const icons = {
-    info: '<iconify-icon icon="lucide:info" width="14" class="text-cyan-400"></iconify-icon>',
-    success: '<iconify-icon icon="lucide:check-circle" width="14" class="text-emerald-400"></iconify-icon>',
-    error: '<iconify-icon icon="lucide:alert-circle" width="14" class="text-rose-400"></iconify-icon>'
-  };
-  
+  const colors = { info: 'border-cyan-500/30 bg-cyan-500/10', success: 'border-emerald-500/30 bg-emerald-500/10', error: 'border-rose-500/30 bg-rose-500/10' };
+  const icons = { info: '<iconify-icon icon="lucide:info" width="14" class="text-cyan-400"></iconify-icon>', success: '<iconify-icon icon="lucide:check-circle" width="14" class="text-emerald-400"></iconify-icon>', error: '<iconify-icon icon="lucide:alert-circle" width="14" class="text-rose-400"></iconify-icon>' };
   toast.className = `toast flex items-center gap-3 px-4 py-3 rounded-xl border ${colors[type]} backdrop-blur-sm`;
   toast.innerHTML = `${icons[type]}<span class="text-xs font-medium text-white">${message}</span>`;
-  
   container.appendChild(toast);
-  
-  setTimeout(() => {
-    toast.classList.add('hide');
-    setTimeout(() => toast.remove(), 300);
-  }, 3000);
+  setTimeout(() => { toast.classList.add('hide'); setTimeout(() => toast.remove(), 300); }, 3000);
 }
 
-// ============ MOBILE MENU ============
-function toggleMobileMenu() {
-  const menu = document.getElementById('mobile-menu');
-  menu.classList.toggle('hidden');
-}
+function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
 
-// ============ THEME TOGGLE (Visual only) ============
-let isDark = true;
 function toggleTheme() {
-  isDark = !isDark;
+  const body = document.body;
   const icon = document.getElementById('theme-icon');
-  icon.setAttribute('icon', isDark ? 'lucide:moon' : 'lucide:sun');
-  showToast(isDark ? 'Dark mode enabled' : 'Light mode coming soon!', 'info');
+  if (body.classList.contains('light')) {
+    body.classList.remove('light');
+    icon.setAttribute('icon', 'lucide:sun');
+    showToast('Dark mode enabled', 'info');
+  } else {
+    body.classList.add('light');
+    icon.setAttribute('icon', 'lucide:moon');
+    showToast('Light mode enabled', 'success');
+  }
 }
 
-// ============ SCROLL ANIMATIONS ============
+let ticking = false;
 function handleScrollAnimations() {
-  // Reveal elements
-  document.querySelectorAll('.reveal').forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.85) {
-      el.classList.add('active');
-    }
-  });
-  
-  // Stagger children
-  document.querySelectorAll('.stagger-child').forEach((el, i) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.9) {
-      setTimeout(() => el.classList.add('active'), i * 80);
-    }
-  });
-  
-  // Back to top button
-  const btn = document.getElementById('back-to-top');
-  if (window.scrollY > 500) {
-    btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-    btn.classList.add('opacity-100', 'translate-y-0');
-  } else {
-    btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-    btn.classList.remove('opacity-100', 'translate-y-0');
-  }
-  
-  // Navbar background
-  const nav = document.getElementById('navbar');
-  if (window.scrollY > 50) {
-    nav.style.borderBottom = '1px solid rgba(38,38,38,0.5)';
-  } else {
-    nav.style.borderBottom = 'none';
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      const windowHeight = window.innerHeight;
+      document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top < windowHeight * 0.85) el.classList.add('active'); });
+      let delay = 0;
+      document.querySelectorAll('.stagger-child:not(.active)').forEach(el => { if (el.getBoundingClientRect().top < windowHeight * 0.9) { setTimeout(() => el.classList.add('active'), delay); delay += 50; } });
+      const btn = document.getElementById('back-to-top');
+      if (window.scrollY > 500) { btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none'); btn.classList.add('opacity-100', 'translate-y-0'); } else { btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none'); btn.classList.remove('opacity-100', 'translate-y-0'); }
+      const nav = document.getElementById('navbar');
+      nav.style.borderBottomColor = window.scrollY > 50 ? '' : 'transparent';
+      ticking = false;
+    });
+    ticking = true;
   }
 }
 
-// ============ KEYBOARD SHORTCUT ============
 document.addEventListener('keydown', (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-    e.preventDefault();
-    document.getElementById('search-input').focus();
-  }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); document.getElementById('search-input').focus(); }
+  if (e.key === 'Escape') { document.getElementById('search-dropdown').classList.remove('visible'); document.getElementById('search-input').blur(); }
 });
 
-// ============ INIT ============
 document.addEventListener('DOMContentLoaded', () => {
-  buildTicker();
-  updateTime();
-  convertCurrency();
-  handleScrollAnimations();
-  
-  // Update time every second
+  buildTicker(); updateTime(); convertCurrency(); handleScrollAnimations();
   setInterval(updateTime, 1000);
-  
-  // Auto refresh every 60 seconds
   setInterval(refreshRates, 60000);
-  
-  // Scroll listener
   window.addEventListener('scroll', handleScrollAnimations, { passive: true });
-  
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
+  document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', (e) => { e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
 });
 </script>
-
 </body>
 </html>
